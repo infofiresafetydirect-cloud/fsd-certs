@@ -2774,6 +2774,16 @@
 #wcOfflineFields .wcTable td,#wcOfflineFields .wcTable th{padding:5px;border-bottom:1px solid #e2e8f0;text-align:left}
 #wcOfflineFields th{background:#f3f4f6} #wcOfflineFields .wcTable input{width:100%}
 #wcOfflineFields .wcTable input[type=number]{min-width:64px} #wcOfflineFields .wcComments{min-width:110px}
+  #evcsOfflineFields .evcsTable { max-width:100%; overflow-x:auto; border:1px solid #e2e8f0; border-radius:12px; }
+  #evcsOfflineFields .evcsTable table { width:100%; table-layout:fixed; border-collapse:collapse; }
+  #evcsOfflineFields .evcsEquipment table { min-width:480px; }
+  #evcsOfflineFields .equipmentColumn { width:45%; }
+  #evcsOfflineFields .countColumn { width:14%; }
+  #evcsOfflineFields .resultColumn { width:105px; }
+  #evcsOfflineFields .reasonColumn { width:92px; }
+  #evcsOfflineFields .evcsTable th, #evcsOfflineFields .evcsTable td { padding:6px; border-bottom:1px solid #e2e8f0; text-align:left; }
+  #evcsOfflineFields .evcsTable th { background:#f3f4f6; }
+  #evcsOfflineFields .evcsTable input, #evcsOfflineFields .evcsTable select { width:100%; min-width:0; box-sizing:border-box; }
 </style>
 
 <script id="fsd-callout-config-v6-3c78d">
@@ -2897,6 +2907,9 @@ window.FSD_CALLOUT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1-lKMU6LI
           </button>
           <button class="offline-report-choice" type="button" onclick="chooseOfflineNewReport(event,'ACCWC')">
             <span class="offline-report-choice-icon">📝</span><span><strong>Accessible WC Service</strong><small>Start an Accessible WC inspection working copy on this device.</small></span><span class="offline-report-choice-arrow">→</span>
+          </button>
+          <button class="offline-report-choice" type="button" onclick="chooseOfflineNewReport(event,'EVCS')">
+            <span class="offline-report-choice-icon">📝</span><span><strong>EVCS Disabled Refuge Service</strong><small>Start an EVCS inspection working copy on this device.</small></span><span class="offline-report-choice-arrow">→</span>
           </button>
           <button class="offline-report-choice" type="button" onclick="chooseOfflineNewReport(event,'SCS')">
             <span class="offline-report-choice-icon">📝</span><span><strong>Smoke Control / AOV Service (SCS)</strong><small>Start a Smoke Control / AOV Service working copy on this device.</small></span><span class="offline-report-choice-arrow">→</span>
@@ -3345,6 +3358,16 @@ window.FSD_CALLOUT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1-lKMU6LI
             <div class="editor-field"><label for="editWc_labourCost">Remedial labour (£)</label><input id="editWc_labourCost" data-wc-field="labourCost" type="number" min="0" step="0.01"></div>
             <p id="editWcTotals" class="sfa-local-note editor-wide" aria-live="polite"></p>
           </div>
+          <div id="evcsOfflineFields" class="nested-editor-grid hidden-report-fields">
+            <div id="editEvcsNumberStatus" class="sfa-local-note editor-wide"></div>
+            <input type="hidden" id="editEvcs_sageAccountNo" data-evcs-field="sageAccountNo">
+            <div class="editor-field"><label for="editEvcs_contractId">Project reference</label><input id="editEvcs_contractId" data-evcs-field="contractId"></div>
+            <div class="editor-field editor-wide"><h2>Variations</h2><label for="editEvcs_variations">Variations from the specified category or design</label><textarea id="editEvcs_variations" data-evcs-field="variations" rows="4"></textarea></div><div class="editor-field editor-wide"><h2>Equipment</h2><div class="evcsTable evcsEquipment" role="region" aria-label="Equipment" tabindex="0"><table><colgroup><col class="equipmentColumn"><col><col class="countColumn"><col class="resultColumn"></colgroup><thead><tr><th scope="col">Equipment</th><th scope="col">Model No.</th><th scope="col">Qty</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Master Control Unit</td><td><input id="editEvcs_equipment0_model" data-evcs-field="equipment0_model" aria-label="Master Control Unit model"></td><td><input id="editEvcs_equipment0_qty" data-evcs-field="equipment0_qty" aria-label="Master Control Unit quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment0_result" data-evcs-field="equipment0_result" aria-label="Master Control Unit result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Slave Control Unit</td><td><input id="editEvcs_equipment1_model" data-evcs-field="equipment1_model" aria-label="Slave Control Unit model"></td><td><input id="editEvcs_equipment1_qty" data-evcs-field="equipment1_qty" aria-label="Slave Control Unit quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment1_result" data-evcs-field="equipment1_result" aria-label="Slave Control Unit result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Batteries</td><td><input id="editEvcs_equipment2_model" data-evcs-field="equipment2_model" aria-label="Batteries model"></td><td><input id="editEvcs_equipment2_qty" data-evcs-field="equipment2_qty" aria-label="Batteries quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment2_result" data-evcs-field="equipment2_result" aria-label="Batteries result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Type A Outstation</td><td><input id="editEvcs_equipment3_model" data-evcs-field="equipment3_model" aria-label="Type A Outstation model"></td><td><input id="editEvcs_equipment3_qty" data-evcs-field="equipment3_qty" aria-label="Type A Outstation quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment3_result" data-evcs-field="equipment3_result" aria-label="Type A Outstation result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Type B Outstation</td><td><input id="editEvcs_equipment4_model" data-evcs-field="equipment4_model" aria-label="Type B Outstation model"></td><td><input id="editEvcs_equipment4_qty" data-evcs-field="equipment4_qty" aria-label="Type B Outstation quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment4_result" data-evcs-field="equipment4_result" aria-label="Type B Outstation result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Accessible W.C. Call Controller</td><td><input id="editEvcs_equipment5_model" data-evcs-field="equipment5_model" aria-label="Accessible W.C. Call Controller model"></td><td><input id="editEvcs_equipment5_qty" data-evcs-field="equipment5_qty" aria-label="Accessible W.C. Call Controller quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment5_result" data-evcs-field="equipment5_result" aria-label="Accessible W.C. Call Controller result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Accessible W.C. Reset Point c/w Sounder</td><td><input id="editEvcs_equipment6_model" data-evcs-field="equipment6_model" aria-label="Accessible W.C. Reset Point c/w Sounder model"></td><td><input id="editEvcs_equipment6_qty" data-evcs-field="equipment6_qty" aria-label="Accessible W.C. Reset Point c/w Sounder quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment6_result" data-evcs-field="equipment6_result" aria-label="Accessible W.C. Reset Point c/w Sounder result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Accessible W.C. Overdoor Light c/w Sounder</td><td><input id="editEvcs_equipment7_model" data-evcs-field="equipment7_model" aria-label="Accessible W.C. Overdoor Light c/w Sounder model"></td><td><input id="editEvcs_equipment7_qty" data-evcs-field="equipment7_qty" aria-label="Accessible W.C. Overdoor Light c/w Sounder quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment7_result" data-evcs-field="equipment7_result" aria-label="Accessible W.C. Overdoor Light c/w Sounder result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Accessible W.C. Pull Cord</td><td><input id="editEvcs_equipment8_model" data-evcs-field="equipment8_model" aria-label="Accessible W.C. Pull Cord model"></td><td><input id="editEvcs_equipment8_qty" data-evcs-field="equipment8_qty" aria-label="Accessible W.C. Pull Cord quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment8_result" data-evcs-field="equipment8_result" aria-label="Accessible W.C. Pull Cord result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td><input id="editEvcs_equipment9_label" data-evcs-field="equipment9_label" aria-label="Additional equipment" placeholder="Additional equipment"></td><td><input id="editEvcs_equipment9_model" data-evcs-field="equipment9_model" aria-label="Additional equipment model"></td><td><input id="editEvcs_equipment9_qty" data-evcs-field="equipment9_qty" aria-label="Additional equipment quantity" type="number" min="0" max="9999" step="1" inputmode="numeric"></td><td><select id="editEvcs_equipment9_result" data-evcs-field="equipment9_result" aria-label="Additional equipment result"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr></tbody></table></div></div><div class="editor-field editor-wide"><h2>Documents and user instruction</h2><div class="evcsTable evcsDocuments"><table><colgroup><col><col class="resultColumn"></colgroup><tbody><tr><td>As fitted drawings are available</td><td><select id="editEvcs_doc0" data-evcs-field="doc0" aria-label="As fitted drawings are available"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Operating and maintenance instructions are available</td><td><select id="editEvcs_doc1" data-evcs-field="doc1" aria-label="Operating and maintenance instructions are available"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr><tr><td>Sufficient user representatives have been instructed in the use of the system</td><td><select id="editEvcs_doc2" data-evcs-field="doc2" aria-label="Sufficient user representatives have been instructed in the use of the system"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></td></tr></tbody></table></div></div><div class="editor-field editor-wide"><h2>Non-Compliance / Recommendations</h2><div class="evcsTable evcsFindings"><table><colgroup><col><col class="reasonColumn"></colgroup><thead><tr><th scope="col">Finding</th><th scope="col">Reason</th></tr></thead><tbody><tr><td><input id="editEvcs_finding0_text" data-evcs-field="finding0_text" aria-label="Finding 1"></td><td><select id="editEvcs_finding0_reason" data-evcs-field="finding0_reason" aria-label="Reason 1"><option value="">Select</option><option value="NC">NC</option><option value="REC">REC</option></select></td></tr><tr><td><input id="editEvcs_finding1_text" data-evcs-field="finding1_text" aria-label="Finding 2"></td><td><select id="editEvcs_finding1_reason" data-evcs-field="finding1_reason" aria-label="Reason 2"><option value="">Select</option><option value="NC">NC</option><option value="REC">REC</option></select></td></tr><tr><td><input id="editEvcs_finding2_text" data-evcs-field="finding2_text" aria-label="Finding 3"></td><td><select id="editEvcs_finding2_reason" data-evcs-field="finding2_reason" aria-label="Reason 3"><option value="">Select</option><option value="NC">NC</option><option value="REC">REC</option></select></td></tr><tr><td><input id="editEvcs_finding3_text" data-evcs-field="finding3_text" aria-label="Finding 4"></td><td><select id="editEvcs_finding3_reason" data-evcs-field="finding3_reason" aria-label="Reason 4"><option value="">Select</option><option value="NC">NC</option><option value="REC">REC</option></select></td></tr><tr><td><input id="editEvcs_finding4_text" data-evcs-field="finding4_text" aria-label="Finding 5"></td><td><select id="editEvcs_finding4_reason" data-evcs-field="finding4_reason" aria-label="Reason 5"><option value="">Select</option><option value="NC">NC</option><option value="REC">REC</option></select></td></tr></tbody></table></div><small>NC = Non-Compliance. REC = Recommendation.</small><label class="quoteField" for="editEvcs_quickQuoteRef">Quick Quote reference</label><input id="editEvcs_quickQuoteRef" data-evcs-field="quickQuoteRef"></div>
+            <div class="editor-field"><label for="editEvcs_serviceCost">Service cost (£)</label><input id="editEvcs_serviceCost" data-evcs-field="serviceCost" type="number" min="0" step="0.01"></div>
+            <div class="editor-field"><label for="editEvcs_materialCost">Remedial materials (£)</label><input id="editEvcs_materialCost" data-evcs-field="materialCost" type="number" min="0" step="0.01"></div>
+            <div class="editor-field"><label for="editEvcs_labourCost">Remedial labour (£)</label><input id="editEvcs_labourCost" data-evcs-field="labourCost" type="number" min="0" step="0.01"></div>
+            <p id="editEvcsTotals" class="sfa-local-note editor-wide" aria-live="polite"></p>
+          </div>
           <div id="scsOfflineFields" class="nested-editor-grid hidden-report-fields">
             <div class="editor-section-title">Certificate and service visit</div>
             <div id="editScsNumberStatus" class="sfa-local-note editor-wide"></div>
@@ -3648,7 +3671,7 @@ window.FSD_CALLOUT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1-lKMU6LI
     (function () {
       'use strict';
 
-      const SHELL_VER = 'V6.3c97da-accwc';
+      const SHELL_VER = 'V6.3c97da-evcs';
       const APP_URL = 'https://script.google.com/macros/s/AKfycbzq9FTETNZwUJWHMGnMHECbu3sJ3jy3FFvGYyeaRXtkoK1GHBtqOu-GLBle_WGfoFtI/exec';
       const SCHEDULE_URL = 'https://fsd-scheduling-2026.infofiresafetydirect.chatgpt.site/';
       const CALLOUTS_PAGE = APP_URL + '?page=callouts&shell=ipad';
@@ -4282,6 +4305,7 @@ window.FSD_CALLOUT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1-lKMU6LI
         MTS: { code: 'MTS', label: 'POBL Monthly Testing Sheet', page: 'mts', editableOffline: false, syncableOffline: false },
         VSS: { code: 'VSS', label: 'VSS Inspection & Test Report', page: 'vss', editableOffline: true, syncableOffline: true },
         ACCWC: { code: 'ACCWC', label: 'Accessible W.C. Alarm Inspection & Test Report', page: 'accwc', editableOffline: true, syncableOffline: true },
+        EVCS: { code: 'EVCS', label: 'Emergency Voice Communication System Inspection & Test Certificate', page: 'evcs', editableOffline: true, syncableOffline: true },
         SCS: { code: 'SCS', label: 'Smoke Control System Inspection & Test Report', page: 'scs', editableOffline: true, syncableOffline: true },
         PWS: { code: 'PWS', label: 'Portable Service Worksheet',           page: 'portableService', editableOffline: true, syncableOffline: true },
         MO:  { code: 'MO',  label: 'Manual Order Worksheet',               page: 'manualOrder', editableOffline: true, syncableOffline: true },
@@ -5782,7 +5806,7 @@ function clearOfflineLookupCustomerChunks() {
 
       function setVisibleSageAccount(value, overwrite) {
         if (!value) return;
-        const ids = activeOfflineReportCode === 'ACCWC' ? ['editWc_sageAccountNo'] : activeOfflineReportCode === 'VSS' ? ['editVss_sageAccountNo'] : activeOfflineReportCode === 'SCS' ? ['editScs_sageAccountNo'] :
+        const ids = activeOfflineReportCode === 'EVCS' ? ['editEvcs_sageAccountNo'] : activeOfflineReportCode === 'ACCWC' ? ['editWc_sageAccountNo'] : activeOfflineReportCode === 'VSS' ? ['editVss_sageAccountNo'] : activeOfflineReportCode === 'SCS' ? ['editScs_sageAccountNo'] :
           ['editSageAccountNo','editSfaSageAccountNo','editSelSageAccountNo'];
         ids.forEach(function(id) {
           const el = document.getElementById(id);
@@ -6370,7 +6394,7 @@ function clearOfflineLookupCustomerChunks() {
         const search = document.getElementById('offlineLookupSearch');
         if (!wrap) return;
         const selectedAccount = offlineLookupMode === 'site'
-          ? (activeOfflineReportCode === 'ACCWC' ? getEditValue('editWc_sageAccountNo') : activeOfflineReportCode === 'VSS' ? getEditValue('editVss_sageAccountNo') : activeOfflineReportCode === 'SCS' ? getEditValue('editScs_sageAccountNo') :
+          ? (activeOfflineReportCode === 'EVCS' ? getEditValue('editEvcs_sageAccountNo') : activeOfflineReportCode === 'ACCWC' ? getEditValue('editWc_sageAccountNo') : activeOfflineReportCode === 'VSS' ? getEditValue('editVss_sageAccountNo') : activeOfflineReportCode === 'SCS' ? getEditValue('editScs_sageAccountNo') :
             getEditValue('editSageAccountNo') || getEditValue('editSfaSageAccountNo') || getEditValue('editSelSageAccountNo') || '')
           : '';
         const rows = searchOfflineLookupRows(offlineLookupMode, search ? search.value : '', selectedAccount);
@@ -6550,6 +6574,7 @@ function clearOfflineLookupCustomerChunks() {
         if (normalized.indexOf('POBL MONTHLY') >= 0 || normalized.indexOf('MONTHLY TESTING') >= 0 || /(^|\s)MTS(\s|$)/.test(normalized)) return 'MTS';
         if (/(^|\s)(VSS|CCTV)(\s|$)/.test(normalized)) return 'VSS';
         if (/(^|\s)ACCWC(?:-S)?(\s|$)/.test(normalized) || normalized.indexOf('ACCESSIBLE W.C. ALARM INSPECTION') >= 0) return 'ACCWC';
+        if (/(^|\s)EVCS(?:-S)?(\s|$)/.test(normalized) || normalized.indexOf('EMERGENCY VOICE COMMUNICATION SYSTEM INSPECTION') >= 0) return 'EVCS';
         if (/(^|\s)SCS(\s|$)/.test(normalized) || normalized.indexOf('SMOKE CONTROL SYSTEM INSPECTION') >= 0) return 'SCS';
         if (normalized.indexOf('QUICK QUOTE') >= 0 || /(^|\s)QQ(\s|$)/.test(normalized)) return 'QQ';
         if (normalized.indexOf('PORTABLE SERVICE') >= 0 || normalized.indexOf('SERVICE WORKSHEET') >= 0 || /(^|\s)PWS(\s|$)/.test(normalized)) return 'PWS';
@@ -7444,6 +7469,7 @@ function clearOfflineLookupCustomerChunks() {
           setEditorDirty(true);
           if (activeOfflineReportCode === 'VSS' && event.target && /^editVss_(service|labour|material)Cost$/.test(event.target.id)) updateOfflineVssTotals();
           if (activeOfflineReportCode === 'ACCWC' && event.target && /^editWc_(service|labour|material)Cost$/.test(event.target.id)) updateOfflineWcTotals();
+          if (activeOfflineReportCode === 'EVCS' && event.target && /^editEvcs_(service|labour|material)Cost$/.test(event.target.id)) updateOfflineEvcsTotals();
           if (activeOfflineReportCode === 'SCS' && event.target && /^editScs_(service|labour|material)Cost$/.test(event.target.id)) {
             updateOfflineScsTotals();
           }
@@ -7718,6 +7744,7 @@ function clearOfflineLookupCustomerChunks() {
         const isIa = report && report.code === 'IA';
         const isScs = report && report.code === 'SCS';
         const isWc = report && report.code === 'ACCWC';
+        const isEvcs = report && report.code === 'EVCS';
         const isVss = report && report.code === 'VSS';
         const isPortable = report && (report.code === 'PWS' || report.code === 'MO');
         const sfaFields = document.getElementById('sfaOfflineFields');
@@ -7740,11 +7767,11 @@ function clearOfflineLookupCustomerChunks() {
         const portableCommentsLabel = document.getElementById('portableOfflineCommentsLabel');
         if (offlineEditor) offlineEditor.classList.toggle('portable-online-look-screen', isPortable);
         if (editorCard) editorCard.classList.toggle('portable-online-look', isPortable);
-        if (jobHeading) jobHeading.textContent = isPortable ? 'Customer and job' : ((isIa || isScs || isVss || isWc) ? 'Customer and site' : 'Job Details');
+        if (jobHeading) jobHeading.textContent = isPortable ? 'Customer and job' : ((isIa || isScs || isVss || isWc || isEvcs) ? 'Customer and site' : 'Job Details');
         if (portableRowsHeading) portableRowsHeading.textContent = report && report.code === 'MO' ? 'Order lines' : 'Equipment inspected';
         if (portableCompletionHeading) portableCompletionHeading.textContent = report && report.code === 'MO' ? 'Instructions' : 'Completion';
         if (portableCommentsLabel) portableCommentsLabel.textContent = report && report.code === 'MO' ? 'Special Instructions' : 'Engineer Comments';
-        if (addCertControls) addCertControls.classList.toggle('hidden-report-fields', isPortable || isIa || isScs || isVss || isWc);
+        if (addCertControls) addCertControls.classList.toggle('hidden-report-fields', isPortable || isIa || isScs || isVss || isWc || isEvcs);
         if (portableFields) portableFields.classList.toggle('hidden-report-fields', !isPortable);
         if (portableHeading) portableHeading.textContent = report && report.code === 'MO' ? 'Manual Order' : 'Portable Service Worksheet';
         Array.prototype.forEach.call(document.querySelectorAll('.portable-pws-only'), function(el) {
@@ -7759,11 +7786,12 @@ function clearOfflineLookupCustomerChunks() {
         if (iaFields) iaFields.classList.toggle('hidden-report-fields', !isIa);
         document.getElementById('scsOfflineFields').classList.toggle('hidden-report-fields', !isScs);
         document.getElementById('wcOfflineFields').classList.toggle('hidden-report-fields', !isWc);
-        document.getElementById('offlineCustomerSignatureStatusField').classList.toggle('hidden-report-fields', isScs || isVss || isWc);
+        document.getElementById('evcsOfflineFields').classList.toggle('hidden-report-fields', !isEvcs);
+        document.getElementById('offlineCustomerSignatureStatusField').classList.toggle('hidden-report-fields', isScs || isVss || isWc || isEvcs);
         document.getElementById('vssOfflineFields').classList.toggle('hidden-report-fields', !isVss);
-        if (wAdmin) wAdmin.classList.toggle('hidden-report-fields', isSfa || isSel || isPortable || isIa || isScs || isVss || isWc);
-        if (wWork) wWork.classList.toggle('hidden-report-fields', isSfa || isSel || isPortable || isIa || isScs || isVss || isWc);
-        if (materialQuick) materialQuick.classList.toggle('hidden-report-fields', isSfa || isSel || isPortable || isIa || isScs || isVss || isWc);
+        if (wAdmin) wAdmin.classList.toggle('hidden-report-fields', isSfa || isSel || isPortable || isIa || isScs || isVss || isWc || isEvcs);
+        if (wWork) wWork.classList.toggle('hidden-report-fields', isSfa || isSel || isPortable || isIa || isScs || isVss || isWc || isEvcs);
+        if (materialQuick) materialQuick.classList.toggle('hidden-report-fields', isSfa || isSel || isPortable || isIa || isScs || isVss || isWc || isEvcs);
         if (sfaQuick) sfaQuick.classList.toggle('hidden-report-fields', !isSfa);
         if (sfaPayloadBtn) sfaPayloadBtn.classList.toggle('hidden-report-fields', !isSfa);
         if (!isSfa && sfaPayloadPreview) sfaPayloadPreview.classList.add('hidden-report-fields');
@@ -7858,7 +7886,7 @@ function clearOfflineLookupCustomerChunks() {
         if (titleEl) titleEl.textContent = report.code === 'W' ? 'Fire Safety Direct Certificate' :
           (report.code === 'PWS' ? 'Service Worksheet' : (report.code === 'MO' ? 'Manual Order' : ('Edit ' + report.code + ' Draft')));
         if (noteEl) {
-          noteEl.textContent = ['SCS','ACCWC'].includes(report.code)
+          noteEl.textContent = ['SCS','ACCWC','EVCS'].includes(report.code)
             ? 'Save on this device, then upload and finish the certificate when connected.'
             : report.code === 'W'
             ? 'Engineer Service Report · Offline working copy. This follows the online ESR order and uses the same Report Pack Add Pages.'
@@ -7876,7 +7904,7 @@ function clearOfflineLookupCustomerChunks() {
         if (sfaPayloadPreview) sfaPayloadPreview.classList.add('hidden-report-fields');
         if (sfaPayloadJson) sfaPayloadJson.value = '';
         const d = item.draft || {};
-        const scsLinked = ['SCS','ACCWC'].includes(report.code) && !!d.parentServiceKey;
+        const scsLinked = ['SCS','ACCWC','EVCS'].includes(report.code) && !!d.parentServiceKey;
         ['editCustomer', 'editSite'].forEach(function(id) {
           document.getElementById(id).readOnly = scsLinked;
         });
@@ -8107,11 +8135,12 @@ function clearOfflineLookupCustomerChunks() {
         updateOfflinePanelPhotoUi();
         setOfflineSignatureData('engineer', d.engineerSignature || '');
         setOfflineSignatureData('customer', d.customerSignature || '');
-        setEditValue('editCustomerName', ((report.code === 'SCS' || report.code === 'VSS' || report.code === 'ACCWC') ? d.customerSignatory : d.customerName) || '');
-        setEditValue('editCustomerDate', ((report.code === 'SCS' || report.code === 'VSS' || report.code === 'ACCWC') ? d.customerSignDate : d.customerDate) || '');
+        setEditValue('editCustomerName', ((report.code === 'SCS' || report.code === 'VSS' || report.code === 'ACCWC' || report.code === 'EVCS') ? d.customerSignatory : d.customerName) || '');
+        setEditValue('editCustomerDate', ((report.code === 'SCS' || report.code === 'VSS' || report.code === 'ACCWC' || report.code === 'EVCS') ? d.customerSignDate : d.customerDate) || '');
         if (report.code === 'VSS') restoreOfflineVss(d);
         if (report.code === 'SCS') restoreOfflineScs(d, scsLinked);
         if (report.code === 'ACCWC') restoreOfflineWc(d, scsLinked);
+        if (report.code === 'EVCS') restoreOfflineEvcs(d);
         setEditValue('editCustomerSignatureStatus', d.customerSignatureStatus || 'SIGNATURE_REQUIRED');
         home.classList.add('hidden');
         offlineDrafts.classList.remove('active');
@@ -8474,6 +8503,27 @@ function clearOfflineLookupCustomerChunks() {
         updateOfflineWcTotals();
       }
 
+      function updateOfflineEvcsTotals() {
+        const costs = ['serviceCost', 'labourCost', 'materialCost'].map(function(key) {
+          return getEditValue('editEvcs_' + key);
+        });
+        const subtotal = costs.reduce(function(sum, value) { return sum + Math.round(Number(value) * 100); }, 0);
+        const vat = Math.round(subtotal * 0.20);
+        document.getElementById('editEvcsTotals').textContent = costs.some(Boolean) ?
+          'Subtotal ' + money(subtotal / 100) + ' · VAT ' + money(vat / 100) + ' · Total ' + money((subtotal + vat) / 100) : '';
+      }
+
+      function restoreOfflineEvcs(draft) {
+        document.querySelectorAll('[data-evcs-field]').forEach(function(field) {
+          const value = draft[field.dataset.evcsField];
+          field.value = value == null ? '' : value;
+        });
+        document.getElementById('editEvcsNumberStatus').textContent = draft.reportNo && draft.evcsNumberReceipt
+          ? 'Reserved certificate number: ' + draft.reportNo
+          : 'Certificate number reserved online before submission.';
+        updateOfflineEvcsTotals();
+      }
+
       function restoreOfflineVss(draft) {
         document.querySelectorAll('[data-vss-field]').forEach(function(field) {
           const value = draft[field.dataset.vssField];
@@ -8531,6 +8581,27 @@ function clearOfflineLookupCustomerChunks() {
           savedAt: now.toISOString()
         };
         return {offlineId: offlineId, reportType: 'ACCWC', reportTypeCode: 'ACCWC', draftId: '', draftName: draft.draftName,
+          engineer: draft.engineer, customer: '', site: '', savedAt: draft.savedAt, draft: draft, syncState: 'offline_only'};
+      }
+
+      function createBlankOfflineEvcsItem() {
+        const now = new Date();
+        const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const offlineId = makeOfflineId('EVCS');
+        const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+        bytes[6] = (bytes[6] & 15) | 64;
+        bytes[8] = (bytes[8] & 63) | 128;
+        const hex = Array.from(bytes, function(byte) { return byte.toString(16).padStart(2, '0'); }).join('');
+        const submissionId = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-');
+        const draft = {
+          offlineCreated: true, offlineId: offlineId, reportTypeCode: 'EVCS',
+          reportType: OFFLINE_REPORT_TYPES.EVCS.label,
+          draftName: OFFLINE_REPORT_TYPES.EVCS.label + ' - ' + today,
+          serviceDate: today, customer: '', site: '', engineer: getDefaultEngineerProfile() || '',
+          evcsSubmissionId: submissionId, parentServiceKey: '', reportNo: '', evcsNumberReceipt: '',
+          savedAt: now.toISOString()
+        };
+        return {offlineId: offlineId, reportType: 'EVCS', reportTypeCode: 'EVCS', draftId: '', draftName: draft.draftName,
           engineer: draft.engineer, customer: '', site: '', savedAt: draft.savedAt, draft: draft, syncState: 'offline_only'};
       }
 
@@ -8655,6 +8726,15 @@ function clearOfflineLookupCustomerChunks() {
 
       window.startNewOfflineWc = function startNewOfflineWc() {
         const item = createBlankOfflineWcItem();
+        upsertOfflineItem(item);
+        return waitForOfflineDraftQueueSave().then(function() {
+          renderOfflineDrafts();
+          openEditorForItem(item);
+        });
+      };
+
+      window.startNewOfflineEvcs = function startNewOfflineEvcs() {
+        const item = createBlankOfflineEvcsItem();
         upsertOfflineItem(item);
         return waitForOfflineDraftQueueSave().then(function() {
           renderOfflineDrafts();
@@ -8807,6 +8887,20 @@ function clearOfflineLookupCustomerChunks() {
         if (reportCodeForSave === 'ACCWC') {
           document.querySelectorAll('[data-wc-field]').forEach(function(field) {
             d[field.dataset.wcField] = field.value;
+          });
+          if (d.parentServiceKey) {
+            d.customer = item.draft.customer || item.customer || '';
+            d.site = item.draft.site || item.site || '';
+          }
+          d.customerSignatory = getEditValue('editCustomerName');
+          d.customerSignDate = getEditValue('editCustomerDate');
+          d.engineerSignature = offlineEngineerSignatureData || '';
+          d.customerSignature = offlineCustomerSignatureData || '';
+          return queueEditorDraft(item, d);
+        }
+        if (reportCodeForSave === 'EVCS') {
+          document.querySelectorAll('[data-evcs-field]').forEach(function(field) {
+            d[field.dataset.evcsField] = field.value;
           });
           if (d.parentServiceKey) {
             d.customer = item.draft.customer || item.customer || '';
@@ -9529,7 +9623,7 @@ function clearOfflineLookupCustomerChunks() {
           const code = inferOfflineReportCodeFromCloud(row, draft);
           const existingIndex = queue.findIndex(function(item) {
             return item && (String(item.draftId || '') === String(row.draftId) ||
-              ((code === 'SCS' || code === 'VSS' || code === 'ACCWC') && !item.draftId && item.offlineId === row.draftId));
+              ((code === 'SCS' || code === 'VSS' || code === 'ACCWC' || code === 'EVCS') && !item.draftId && item.offlineId === row.draftId));
           });
           const existing = existingIndex >= 0 ? queue[existingIndex] : null;
           const existingState = normaliseDraftSyncState(existing || {});
@@ -9541,7 +9635,7 @@ function clearOfflineLookupCustomerChunks() {
               existing.reportType = code;
               existing.draft.reportTypeCode = code;
             }
-            if ((code === 'SCS' || code === 'VSS' || code === 'ACCWC') && !existing.draftId) {
+            if ((code === 'SCS' || code === 'VSS' || code === 'ACCWC' || code === 'EVCS') && !existing.draftId) {
               existing.draftId = row.draftId;
               existing.syncState = 'needs_sync';
             }
@@ -9793,7 +9887,7 @@ function clearOfflineLookupCustomerChunks() {
         // the large shared report editor. Showing the normal loader first avoids
         // a blank-looking transition while ESR/SFA/SEL fields are prepared.
         const requestedCode = String(code || '').toUpperCase();
-        const selectedCode = ['W','SFA','SEL','IA','SCS','VSS','ACCWC','PWS','MO'].indexOf(requestedCode) !== -1 ? requestedCode : 'W';
+        const selectedCode = ['W','SFA','SEL','IA','SCS','VSS','ACCWC','EVCS','PWS','MO'].indexOf(requestedCode) !== -1 ? requestedCode : 'W';
         home.classList.add('hidden');
         offlineDrafts.classList.remove('active');
         if (offlineReportChooser) offlineReportChooser.classList.remove('active');
@@ -9813,6 +9907,7 @@ function clearOfflineLookupCustomerChunks() {
             if (selectedCode === 'VSS') return window.startNewOfflineVss();
             if (selectedCode === 'SCS') return window.startNewOfflineScs();
             if (selectedCode === 'ACCWC') return window.startNewOfflineWc();
+            if (selectedCode === 'EVCS') return window.startNewOfflineEvcs();
             if (selectedCode === 'PWS' || selectedCode === 'MO') return window.startNewOfflinePortable(null, selectedCode);
             return window.startNewOfflineW();
           } catch (err) {
@@ -10348,13 +10443,14 @@ function clearOfflineLookupCustomerChunks() {
         if (msg.source === 'fsd-cloud-draft-client-c95f' && msg.type === 'FSD_DRAFT_SAVE_OFFLINE') {
           acknowledgeDraftSaveMessage(event, msg);
           const code = String(msg.reportTypeCode || '').toUpperCase();
-          if (code === 'SFA' || code === 'SEL' || code === 'IA' || code === 'SCS' || code === 'VSS' || code === 'ACCWC' || code === 'PWS' || code === 'MO') {
+          if (code === 'SFA' || code === 'SEL' || code === 'IA' || code === 'SCS' || code === 'VSS' || code === 'ACCWC' || code === 'EVCS' || code === 'PWS' || code === 'MO') {
             const reportNames = {
               SFA: 'Fire Alarm Service Report',
               SEL: 'Emergency Lighting Report',
               IA: 'Intruder Alarm Inspection & Test Report',
               SCS: OFFLINE_REPORT_TYPES.SCS.label,
               ACCWC: OFFLINE_REPORT_TYPES.ACCWC.label,
+              EVCS: OFFLINE_REPORT_TYPES.EVCS.label,
               VSS: OFFLINE_REPORT_TYPES.VSS.label,
               PWS: 'Portable Service Worksheet',
               MO: 'Manual Order Worksheet'
@@ -10462,9 +10558,9 @@ function clearOfflineLookupCustomerChunks() {
           return;
         }
 
-        if (msg.source !== 'fsd-certs-esr' && msg.source !== 'fsd-certs-sfa' && msg.source !== 'fsd-certs-sel' && msg.source !== 'fsd-certs-ia' && msg.source !== 'fsd-certs-scs' && msg.source !== 'fsd-certs-vss' && msg.source !== 'fsd-certs-accwc' && msg.source !== 'fsd-certs-portables') return;
+        if (msg.source !== 'fsd-certs-esr' && msg.source !== 'fsd-certs-sfa' && msg.source !== 'fsd-certs-sel' && msg.source !== 'fsd-certs-ia' && msg.source !== 'fsd-certs-scs' && msg.source !== 'fsd-certs-vss' && msg.source !== 'fsd-certs-accwc' && msg.source !== 'fsd-certs-evcs' && msg.source !== 'fsd-certs-portables') return;
 
-        if ((msg.type === 'FSD_OFFLINE_W_REQUEST' || msg.type === 'FSD_OFFLINE_SFA_REQUEST' || msg.type === 'FSD_OFFLINE_SEL_REQUEST' || msg.type === 'FSD_OFFLINE_IA_REQUEST' || msg.type === 'FSD_OFFLINE_SCS_REQUEST' || msg.type === 'FSD_OFFLINE_VSS_REQUEST' || msg.type === 'FSD_OFFLINE_ACCWC_REQUEST' || msg.type === 'FSD_OFFLINE_PWS_REQUEST' || msg.type === 'FSD_OFFLINE_MO_REQUEST') && pendingShellAction) {
+        if ((msg.type === 'FSD_OFFLINE_W_REQUEST' || msg.type === 'FSD_OFFLINE_SFA_REQUEST' || msg.type === 'FSD_OFFLINE_SEL_REQUEST' || msg.type === 'FSD_OFFLINE_IA_REQUEST' || msg.type === 'FSD_OFFLINE_SCS_REQUEST' || msg.type === 'FSD_OFFLINE_VSS_REQUEST' || msg.type === 'FSD_OFFLINE_ACCWC_REQUEST' || msg.type === 'FSD_OFFLINE_EVCS_REQUEST' || msg.type === 'FSD_OFFLINE_PWS_REQUEST' || msg.type === 'FSD_OFFLINE_MO_REQUEST') && pendingShellAction) {
           // V6.3c37y: Apps Script may put the real W page inside a Google
           // wrapper frame. Sending to frame.contentWindow can hit the wrapper
           // instead of the report. Reply directly to the requesting window so
@@ -10472,6 +10568,8 @@ function clearOfflineLookupCustomerChunks() {
           const report = getOfflineReportConfig(pendingShellAction.item);
           if ((report.code === 'ACCWC' || msg.type === 'FSD_OFFLINE_ACCWC_REQUEST') &&
               (report.code !== 'ACCWC' || msg.type !== 'FSD_OFFLINE_ACCWC_REQUEST')) return;
+          if ((report.code === 'EVCS' || msg.type === 'FSD_OFFLINE_EVCS_REQUEST') &&
+              (report.code !== 'EVCS' || msg.type !== 'FSD_OFFLINE_EVCS_REQUEST')) return;
           if ((report.code === 'SCS' || msg.type === 'FSD_OFFLINE_SCS_REQUEST') &&
               (report.code !== 'SCS' || msg.type !== 'FSD_OFFLINE_SCS_REQUEST')) return;
           if ((report.code === 'VSS' || msg.type === 'FSD_OFFLINE_VSS_REQUEST') &&
@@ -10516,20 +10614,23 @@ function clearOfflineLookupCustomerChunks() {
           return;
         }
 
-        if (msg.type === 'FSD_OFFLINE_W_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_SFA_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_SEL_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_IA_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_SCS_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_VSS_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_ACCWC_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_PWS_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_MO_SYNC_RESULT') {
+        if (msg.type === 'FSD_OFFLINE_W_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_SFA_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_SEL_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_IA_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_SCS_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_VSS_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_ACCWC_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_EVCS_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_PWS_SYNC_RESULT' || msg.type === 'FSD_OFFLINE_MO_SYNC_RESULT') {
           const result = msg.item || {};
           const isScs = msg.type === 'FSD_OFFLINE_SCS_SYNC_RESULT';
           const isWc = msg.type === 'FSD_OFFLINE_ACCWC_SYNC_RESULT';
+          const isEvcs = msg.type === 'FSD_OFFLINE_EVCS_SYNC_RESULT';
           const isVss = msg.type === 'FSD_OFFLINE_VSS_SYNC_RESULT';
           const syncItem = pendingShellAction && pendingShellAction.item;
           if (isWc && (!syncItem || getOfflineReportType(syncItem) !== 'ACCWC' ||
+              (result.offlineId && result.offlineId !== syncItem.offlineId))) return;
+          if (isEvcs && (!syncItem || getOfflineReportType(syncItem) !== 'EVCS' ||
               (result.offlineId && result.offlineId !== syncItem.offlineId))) return;
           if (isScs && (!syncItem || getOfflineReportType(syncItem) !== 'SCS' ||
               (result.offlineId && result.offlineId !== syncItem.offlineId))) return;
           if (isVss && (!syncItem || getOfflineReportType(syncItem) !== 'VSS' ||
               (result.offlineId && result.offlineId !== syncItem.offlineId))) return;
           clearTimeout(shellActionTimer);
-          const resultCode = isWc ? 'ACCWC' : isVss ? 'VSS' : isScs ? 'SCS' : msg.type === 'FSD_OFFLINE_SFA_SYNC_RESULT' ? 'SFA' :
+          const resultCode = isEvcs ? 'EVCS' : isWc ? 'ACCWC' : isVss ? 'VSS' : isScs ? 'SCS' : msg.type === 'FSD_OFFLINE_SFA_SYNC_RESULT' ? 'SFA' :
             (msg.type === 'FSD_OFFLINE_SEL_SYNC_RESULT' ? 'SEL' :
             (msg.type === 'FSD_OFFLINE_IA_SYNC_RESULT' ? 'IA' :
             (msg.type === 'FSD_OFFLINE_PWS_SYNC_RESULT' ? 'PWS' :
@@ -10695,4 +10796,3 @@ function clearOfflineLookupCustomerChunks() {
 
 </body>
 </html>
-
