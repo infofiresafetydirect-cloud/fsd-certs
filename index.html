@@ -2784,6 +2784,33 @@
   #evcsOfflineFields .evcsTable th, #evcsOfflineFields .evcsTable td { padding:6px; border-bottom:1px solid #e2e8f0; text-align:left; }
   #evcsOfflineFields .evcsTable th { background:#f3f4f6; }
   #evcsOfflineFields .evcsTable input, #evcsOfflineFields .evcsTable select { width:100%; min-width:0; box-sizing:border-box; }
+    #offlineEditor .fsdServicePackHost { grid-column:1 / -1; min-width:0; }
+    #offlineEditor .fsdServicePackHost[hidden] { display:none; }
+.fsdServicePack { min-width:0; }
+  #fsdServicePack .fsdAddedPage { margin:14px 0; border:1px solid #fecaca; border-radius:14px; padding:14px; }
+  #fsdServicePack .fsdAddedTitle { color:#b91c1c; border-bottom:2px solid #b91c1c; padding-bottom:8px; }
+  #fsdServicePack .fsdPackRow, #fsdServicePack .grid2, #fsdServicePack .ynGrid {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  }
+  #fsdServicePack .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  #fsdServicePack .grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  #fsdServicePack .miniTableHeader,#fsdServicePack .miniTableRow {
+    display:grid; grid-template-columns:1.5fr .7fr .7fr .7fr .7fr 1.1fr; gap:5px; padding:6px; align-items:center;
+  }
+  #fsdServicePack .miniTableHeader { background:#f3f4f6; font-weight:700; font-size:13px; }
+  #fsdServicePack .miniTableRow { border-bottom:1px solid #e5e7eb; }
+  #fsdServicePack label { display:block; }
+  #fsdServicePack input:not([type=hidden]), #fsdServicePack select, #fsdServicePack textarea {
+    width:100%; min-width:0; min-height:44px; margin:4px 0; padding:6px; font-size:16px; box-sizing:border-box;
+  }
+  #fsdServicePack .fsdPackRow { align-items:center; margin-top:12px; }
+  #fsdServicePack .fsdPackRow button { margin:0; }
+  @media(max-width:600px){
+    #fsdServicePack .grid3,#fsdServicePack .grid4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #fsdServicePack .miniTableHeader { display:none; }
+    #fsdServicePack .miniTableRow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #fsdServicePack .miniTableRow>label { grid-column:1 / -1; }
+  }
 </style>
 
 <script id="fsd-callout-config-v6-3c78d">
@@ -3506,6 +3533,220 @@ window.FSD_CALLOUT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1-lKMU6LI
             <div><span>Total</span><strong id="calcTotal">£0.00</strong></div>
           </div>
           </div>
+          <div id="fsdServicePackHost" class="fsdServicePackHost" hidden><section id="fsdServicePack" class="fsdServicePack"><h2>Reports in this pack</h2><p>The service certificate and any added reports are issued as one PDF.</p><input id="serviceAddedReportsJson" type="hidden" value="[]"><div id="fsdServicePackPages"></div><div class="fsdPackRow"><select id="fsdServicePackType" aria-label="Report to add"><option value="">Select a report</option><option value="ENGINEER_SERVICE">Engineer Service Report</option><option value="FIRE_ALARM">Fire Alarm Test Report</option><option value="EMERGENCY_LIGHTING">Emergency Lighting Report</option><option value="ACCESS_CONTROL_COMMISSIONING">Access Control Commissioning Certificate</option></select><button id="fsdServicePackAdd" type="button" class="green">+ Add Report</button></div><template id="fsdServicePackTemplate_ENGINEER_SERVICE"><label for="serviceReportWorkDescription">Work carried out</label><textarea id="serviceReportWorkDescription" rows="4"></textarea>
+<label for="serviceReportComments">Comments</label><textarea id="serviceReportComments" rows="3"></textarea>
+<label for="asbestosAvailable">Asbestos report available</label><select id="asbestosAvailable"><option value="NO">No</option><option value="YES">Yes</option></select>
+<div class="grid3"><label>Travel time<input id="serviceReportTravelTime"></label><label>Arrival time<input id="serviceReportArrivalTime" type="time"></label>
+<label>Time on site<input id="serviceReportTimeOnSite"></label></div>
+<h3>Materials used</h3><div class="grid2"><label>Material 1<input id="serviceReportMaterial0"></label><label>Quantity<input id="serviceReportQuantity0"></label></div><div class="grid2"><label>Material 2<input id="serviceReportMaterial1"></label><label>Quantity<input id="serviceReportQuantity1"></label></div><div class="grid2"><label>Material 3<input id="serviceReportMaterial2"></label><label>Quantity<input id="serviceReportQuantity2"></label></div><div class="grid2"><label>Material 4<input id="serviceReportMaterial3"></label><label>Quantity<input id="serviceReportQuantity3"></label></div><div class="grid2"><label>Material 5<input id="serviceReportMaterial4"></label><label>Quantity<input id="serviceReportQuantity4"></label></div></template><template id="fsdServicePackTemplate_FIRE_ALARM">
+
+
+      <h3 class="addedReportSubTitle">Fire Alarm Section</h3>
+      <div class="grid2">
+        <div><label>Last Service Visit</label><input id="faLastServiceVisit" type="date"></div>
+        <div><label>Next Service Visit</label><input id="faNextServiceVisit" type="date"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Fire Alarm Service Visit</label><select id="faServiceVisit"><option value="6 MONTHLY">6 MONTHLY</option><option value="12 MONTHLY">12 MONTHLY</option></select></div>
+        <div><label>BAFE Compliance</label><select id="faBafeCompliance"><option value="NO">NO</option><option value="YES">YES</option><option value="N/A">N/A</option></select></div>
+      </div>
+
+      <h3 class="addedReportSubTitle">Fire Alarm Equipment List / Checked on Inspection</h3>
+      <div class="grid4">
+        <div><label>Total Devices</label><input id="faTotal" type="number"></div>
+        <div><label>Tested</label><input id="faTested" type="number"></div>
+        <div><label>Passed</label><input id="faPassed" type="number"></div>
+        <div><label>Failed</label><input id="faFailed" type="number"></div>
+      </div>
+      <div class="miniTable">
+        <div class="miniTableHeader"><div>Item</div><div>Total</div><div>Tested</div><div>Passed</div><div>Failed</div><div>OK?</div></div>
+        <div class="miniTableRow">
+          <label>Detectors</label>
+          <input id="faEqTotal0" type="number" placeholder="Total">
+          <input id="faEqTested0" type="number" placeholder="Tested">
+          <input id="faEqPassed0" type="number" placeholder="Passed">
+          <input id="faEqFailed0" type="number" placeholder="Failed">
+          <select id="faEqCheck0"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+        <div class="miniTableRow">
+          <label>Call Points</label>
+          <input id="faEqTotal1" type="number" placeholder="Total">
+          <input id="faEqTested1" type="number" placeholder="Tested">
+          <input id="faEqPassed1" type="number" placeholder="Passed">
+          <input id="faEqFailed1" type="number" placeholder="Failed">
+          <select id="faEqCheck1"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+        <div class="miniTableRow">
+          <label>Sounders</label>
+          <input id="faEqTotal2" type="number" placeholder="Total">
+          <input id="faEqTested2" type="number" placeholder="Tested">
+          <input id="faEqPassed2" type="number" placeholder="Passed">
+          <input id="faEqFailed2" type="number" placeholder="Failed">
+          <select id="faEqCheck2"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+        <div class="miniTableRow">
+          <label>Beacons</label>
+          <input id="faEqTotal3" type="number" placeholder="Total">
+          <input id="faEqTested3" type="number" placeholder="Tested">
+          <input id="faEqPassed3" type="number" placeholder="Passed">
+          <input id="faEqFailed3" type="number" placeholder="Failed">
+          <select id="faEqCheck3"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+        <div class="miniTableRow">
+          <label>Interfaces</label>
+          <input id="faEqTotal4" type="number" placeholder="Total">
+          <input id="faEqTested4" type="number" placeholder="Tested">
+          <input id="faEqPassed4" type="number" placeholder="Passed">
+          <input id="faEqFailed4" type="number" placeholder="Failed">
+          <select id="faEqCheck4"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+        <div class="miniTableRow">
+          <label>Panels / Repeaters</label>
+          <input id="faEqTotal5" type="number" placeholder="Total">
+          <input id="faEqTested5" type="number" placeholder="Tested">
+          <input id="faEqPassed5" type="number" placeholder="Passed">
+          <input id="faEqFailed5" type="number" placeholder="Failed">
+          <select id="faEqCheck5"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+        <div class="miniTableRow">
+          <label>Door Retainers</label>
+          <input id="faEqTotal6" type="number" placeholder="Total">
+          <input id="faEqTested6" type="number" placeholder="Tested">
+          <input id="faEqPassed6" type="number" placeholder="Passed">
+          <input id="faEqFailed6" type="number" placeholder="Failed">
+          <select id="faEqCheck6"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+        <div class="miniTableRow">
+          <label>Other</label>
+          <input id="faEqTotal7" type="number" placeholder="Total">
+          <input id="faEqTested7" type="number" placeholder="Tested">
+          <input id="faEqPassed7" type="number" placeholder="Passed">
+          <input id="faEqFailed7" type="number" placeholder="Failed">
+          <select id="faEqCheck7"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div><label>Save Equipment Totals</label><select id="faSaveEquipmentTotals"><option value="NO">NO</option><option value="YES">YES</option></select></div>
+        <div><label>Major Non-Compliance</label><select id="faMajorNonCompliance"><option value="NO">NO</option><option value="YES">YES</option></select></div>
+      </div>
+
+      <h3 class="addedReportSubTitle">Existing Battery Test Readings / Battery Calculations / Compliance</h3>
+      <div class="grid4">
+        <div><label>Existing Battery Size</label><input id="faExistingBatterySize"></div>
+        <div><label>Battery Date</label><input id="faBatteryDate"></div>
+        <div><label>Battery Voltage Reading</label><input id="faBatteryVoltageReading"></div>
+        <div><label>System Operating Voltage</label><input id="faSystemOperatingVoltage"></div>
+      </div>
+      <div class="grid4">
+        <div><label>Quiescent Current</label><input id="faQuiescentCurrent"></div>
+        <div><label>Alarm Current</label><input id="faAlarmCurrent"></div>
+        <div><label>Charger Voltage</label><input id="faChargerVoltage"></div>
+        <div><label>Standby Time</label><input id="faStandbyTime"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Battery Required</label><input id="faBatteryRequired"></div>
+        <div><label>False Alarms Last 12 Months</label><input id="faFalseAlarms12Months"></div>
+      </div>
+      <div class="grid2">
+        <div><label>False Alarms Per 100 Detectors</label><input id="faFalseAlarmsPer100"></div>
+        <div><label>Reason / Code</label><input id="faReason" placeholder="NC / REC / notes"></div>
+      </div>
+
+      <h3 class="addedReportSubTitle">Fire Alarm Report Text / Options</h3>
+      <label>Fire Alarm Work Carried Out</label><textarea id="faWorkCarriedOut" placeholder="Leave blank to use the ESR work description"></textarea>
+      <label>Fire Alarm Non-Compliance / Notes</label><textarea id="faNonCompliance" placeholder="Optional"></textarea>
+      <div class="grid2">
+        <div><label>Quick Quote Ref</label><input id="faQuickQuoteRequired" placeholder="e.g. QQ000123"></div>
+        <div><label>Tick Box if Non-Compliant</label><select id="faNonCompliantHeader"><option value="NO">NO - normal report</option><option value="YES">YES - show Non-Compliant header</option></select></div>
+      </div>
+      <div class="grid2">
+        <div><label>Risk Assessment Recommended</label><select id="faRiskAssessmentRecommended"><option value="NO">NO</option><option value="YES">YES</option></select></div>
+        <div><label>Changes To Report</label><select id="faChangesToReport"><option value="NO">NO</option><option value="YES">YES</option></select></div>
+      </div>
+
+
+      <div class="grid3">
+
+
+
+      </div>
+    </template><template id="fsdServicePackTemplate_EMERGENCY_LIGHTING">
+
+
+      <h3 class="addedReportSubTitle">Report Details</h3>
+      <div class="grid2">
+        <div><label>Last Service Visit</label><input id="elLastServiceVisit" type="date"></div>
+        <div><label>Next Service Visit</label><input id="elNextServiceVisit" type="date"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Emergency Lighting Visit</label><select id="elServiceVisit"><option value="6 MONTHLY/1 HOUR">6 MONTHLY / 1 HOUR</option><option value="12 MONTHLY/3 HOUR">12 MONTHLY / 3 HOUR</option></select></div>
+        <div><label>Tick Box if Non-Compliant</label><select id="elNonCompliantHeader"><option value="NO">NO - normal report</option><option value="YES">YES - show Non-Compliant header</option></select></div>
+      </div>
+
+      <h3 class="addedReportSubTitle">Fittings / Quantities</h3>
+      <div class="grid4">
+        <div><label>Total</label><input id="elTotalFittings" type="number"></div>
+        <div><label>Tested</label><input id="elTested" type="number"></div>
+        <div><label>Passed</label><input id="elPassed" type="number"></div>
+        <div><label>Failed</label><input id="elFailed" type="number"></div>
+      </div>
+      <h3 class="addedReportSubTitle">Emergency Lighting Type Quantities</h3>
+      <div class="grid5">
+        <div><label>Bulkhead</label><input id="elBulkhead" type="number"></div>
+        <div><label>Exit Signs</label><input id="elExitSigns" type="number"></div>
+        <div><label>Round 2D</label><input id="elRound2d" type="number"></div>
+        <div><label>Fluorescent / LED</label><input id="elFluorescentLed" type="number"></div>
+        <div><label>Twin Spots</label><input id="elTwinSpots" type="number"></div>
+        <div><label>Spot Lights</label><input id="elSpotLights" type="number"></div>
+        <div><label>Test Switches</label><input id="elTestSwitches" type="number"></div>
+        <div><label>Central Battery</label><input id="elCentralBattery" type="number"></div>
+        <div><label>Batteries</label><input id="elBatteries" type="number"></div>
+        <div><label>Other</label><input id="elOther" type="number"></div>
+      </div>
+
+      <h3 class="addedReportSubTitle">Checked on Inspection</h3>
+      <div class="ynGrid">
+        <div><label>Log book correct</label><select id="elLogBookCorrect"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Luminaires function correctly</label><select id="elLuminairesFunction"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Drawings available</label><select id="elDrawingsAvailable"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Local circuit identified</label><select id="elLocalCircuit"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Test points present</label><select id="elTestPointsPresent"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Lamp / batteries marked</label><select id="elLampBatteriesMarked"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Diffusers clean</label><select id="elDiffusersClean"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Satisfactory condition</label><select id="elSatisfactoryCondition"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Nominal voltage marked</label><select id="elNominalVoltageMarked"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Correct lamps fitted</label><select id="elCorrectLamps"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Alterations / decoration affecting coverage</label><select id="elAlterationsDecor"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Hazards covered</label><select id="elHazardsCovered"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Points of emphasis covered</label><select id="elPointsOfEmphasis"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Date of installation recorded</label><select id="elDateInstallationRecorded"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Battery date visible</label><select id="elBatteryDateVisible"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+      </div>
+
+      <h3 class="addedReportSubTitle">On Completion of Inspection</h3>
+      <div class="ynGrid">
+        <div><label>Supplies normal</label><select id="elSuppliesNormal"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Charging restored</label><select id="elChargingRestored"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Indication lamps healthy</label><select id="elIndicationLamps"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>Battery electrolytes checked</label><select id="elBatteryElectrolytes"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+        <div><label>User aware of action required</label><select id="elUserAwareAction"><option value="">Select</option><option value="YES">YES</option><option value="NO">NO</option><option value="N/A">N/A</option></select></div>
+      </div>
+
+      <h3 class="addedReportSubTitle">Corrective Action</h3>
+      <label>Immediate Corrective Action Required / Undertaken</label><textarea id="elCorrectiveAction"></textarea>
+      <div class="grid2">
+        <div><label>Reason / Code</label><input id="elReason" placeholder="NC / REC / notes"></div>
+        <div><label>Quick Quote Ref</label><input id="elQuickQuoteRef" placeholder="e.g. QQ000123"></div>
+      </div>
+      <div class="grid3">
+
+
+
+      </div>
+      <div class="grid2">
+
+      </div>
+    </template><template id="fsdServicePackTemplate_ACCESS_CONTROL_COMMISSIONING"><h3 class="addedReportSubTitle">Equipment description</h3><div class="miniTable"><div class="miniTableHeader"><div>Equipment</div><div>Total</div><div>Tested</div><div>Passed</div><div>Failed</div><div>Comments / Serial No / MAC Address</div></div><div class="miniTableRow"><label>Controllers</label><input id="accEquipment0Total" aria-label="Controllers Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment0Tested" aria-label="Controllers Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment0Passed" aria-label="Controllers Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment0Failed" aria-label="Controllers Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment0Comment" aria-label="Controllers comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Extension Switch</label><input id="accEquipment1Total" aria-label="Extension Switch Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment1Tested" aria-label="Extension Switch Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment1Passed" aria-label="Extension Switch Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment1Failed" aria-label="Extension Switch Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment1Comment" aria-label="Extension Switch comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Power Supplies</label><input id="accEquipment2Total" aria-label="Power Supplies Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment2Tested" aria-label="Power Supplies Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment2Passed" aria-label="Power Supplies Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment2Failed" aria-label="Power Supplies Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment2Comment" aria-label="Power Supplies comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Batteries</label><input id="accEquipment3Total" aria-label="Batteries Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment3Tested" aria-label="Batteries Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment3Passed" aria-label="Batteries Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment3Failed" aria-label="Batteries Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment3Comment" aria-label="Batteries comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>External Video / Voice Panel</label><input id="accEquipment4Total" aria-label="External Video / Voice Panel Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment4Tested" aria-label="External Video / Voice Panel Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment4Passed" aria-label="External Video / Voice Panel Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment4Failed" aria-label="External Video / Voice Panel Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment4Comment" aria-label="External Video / Voice Panel comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Telephone / Video Handset</label><input id="accEquipment5Total" aria-label="Telephone / Video Handset Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment5Tested" aria-label="Telephone / Video Handset Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment5Passed" aria-label="Telephone / Video Handset Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment5Failed" aria-label="Telephone / Video Handset Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment5Comment" aria-label="Telephone / Video Handset comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Keypad</label><input id="accEquipment6Total" aria-label="Keypad Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment6Tested" aria-label="Keypad Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment6Passed" aria-label="Keypad Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment6Failed" aria-label="Keypad Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment6Comment" aria-label="Keypad comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Fob Reader</label><input id="accEquipment7Total" aria-label="Fob Reader Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment7Tested" aria-label="Fob Reader Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment7Passed" aria-label="Fob Reader Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment7Failed" aria-label="Fob Reader Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment7Comment" aria-label="Fob Reader comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Magnet</label><input id="accEquipment8Total" aria-label="Magnet Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment8Tested" aria-label="Magnet Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment8Passed" aria-label="Magnet Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment8Failed" aria-label="Magnet Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment8Comment" aria-label="Magnet comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Door Strike</label><input id="accEquipment9Total" aria-label="Door Strike Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment9Tested" aria-label="Door Strike Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment9Passed" aria-label="Door Strike Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment9Failed" aria-label="Door Strike Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment9Comment" aria-label="Door Strike comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Push to Exit</label><input id="accEquipment10Total" aria-label="Push to Exit Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment10Tested" aria-label="Push to Exit Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment10Passed" aria-label="Push to Exit Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment10Failed" aria-label="Push to Exit Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment10Comment" aria-label="Push to Exit comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Green Break Glass</label><input id="accEquipment11Total" aria-label="Green Break Glass Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment11Tested" aria-label="Green Break Glass Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment11Passed" aria-label="Green Break Glass Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment11Failed" aria-label="Green Break Glass Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment11Comment" aria-label="Green Break Glass comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div><div class="miniTableRow"><label>Link to Fire Alarm</label><input id="accEquipment12Total" aria-label="Link to Fire Alarm Total" placeholder="Total" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment12Tested" aria-label="Link to Fire Alarm Tested" placeholder="Tested" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment12Passed" aria-label="Link to Fire Alarm Passed" placeholder="Passed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment12Failed" aria-label="Link to Fire Alarm Failed" placeholder="Failed" inputmode="numeric" type="number" min="0" max="9999" step="1"><input id="accEquipment12Comment" aria-label="Link to Fire Alarm comments, serial number or MAC address" placeholder="Comments / Serial No / MAC" maxlength="90"></div></div><h3 class="addedReportSubTitle">PC Systems</h3><div class="grid2"><div><label for="accCheck0">Have Door Open Times Been Checked</label><select id="accCheck0"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></div><div><label for="accCheck1">Have Software Interfaces Been Checked</label><select id="accCheck1"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></div><div><label for="accCheck2">Has the System Log Been Checked for Reports</label><select id="accCheck2"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></div><div><label for="accCheck3">Check All Controllers Are Communicating</label><select id="accCheck3"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></div><div><label for="accCheck4">Link to Fire Alarm Interface Checked</label><select id="accCheck4"><option value="">Select</option><option value="YES">Yes</option><option value="NO">No</option></select></div></div><label for="accWork">Work Carried Out</label><textarea id="accWork" rows="4"></textarea><label for="accRecommendations">Recommendations</label><textarea id="accRecommendations" rows="5"></textarea><div class="hint">Customer, site, project reference, dates and signatures are taken from the primary service certificate.</div></template></section></div>
           <div id="offlineSignaturePanel" class="offline-signature-panel">
           <div id="offlineSignatureSectionStart" class="editor-section-title">Signatures</div>
           <div class="editor-field">
@@ -3671,7 +3912,7 @@ window.FSD_CALLOUT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1-lKMU6LI
     (function () {
       'use strict';
 
-      const SHELL_VER = 'V6.3c97da-evcs';
+      const SHELL_VER = 'V6.3c97da-service-packs';
       const APP_URL = 'https://script.google.com/macros/s/AKfycbzq9FTETNZwUJWHMGnMHECbu3sJ3jy3FFvGYyeaRXtkoK1GHBtqOu-GLBle_WGfoFtI/exec';
       const SCHEDULE_URL = 'https://fsd-scheduling-2026.infofiresafetydirect.chatgpt.site/';
       const CALLOUTS_PAGE = APP_URL + '?page=callouts&shell=ipad';
@@ -8141,6 +8382,9 @@ function clearOfflineLookupCustomerChunks() {
         if (report.code === 'SCS') restoreOfflineScs(d, scsLinked);
         if (report.code === 'ACCWC') restoreOfflineWc(d, scsLinked);
         if (report.code === 'EVCS') restoreOfflineEvcs(d);
+        const servicePackSupported = ['EVCS','ACCWC','VSS','SCS'].includes(report.code);
+        document.getElementById('fsdServicePackHost').hidden = !servicePackSupported;
+        window.fsdRestoreServicePack(servicePackSupported ? d.serviceAddedReportsJson : '');
         setEditValue('editCustomerSignatureStatus', d.customerSignatureStatus || 'SIGNATURE_REQUIRED');
         home.classList.add('hidden');
         offlineDrafts.classList.remove('active');
@@ -8862,6 +9106,9 @@ function clearOfflineLookupCustomerChunks() {
         d.site = getEditValue('editSite');
         const reportCodeForSave = getOfflineReportType(item);
         d.reportTypeCode = reportCodeForSave;
+        if (['EVCS','ACCWC','VSS','SCS'].includes(reportCodeForSave)) {
+          d.serviceAddedReportsJson = document.getElementById('serviceAddedReportsJson').value;
+        }
         if (reportCodeForSave === 'VSS') {
           document.querySelectorAll('[data-vss-field]').forEach(function(field) { d[field.dataset.vssField] = field.value; });
           d.customerSignatory = getEditValue('editCustomerName');
@@ -10769,6 +11016,88 @@ function clearOfflineLookupCustomerChunks() {
         });
       }
 
+(function() {
+    const host = document.getElementById('fsdServicePack');
+    if (!host) return;
+    const pages = document.getElementById('fsdServicePackPages');
+    const input = document.getElementById('serviceAddedReportsJson');
+    const select = document.getElementById('fsdServicePackType');
+    let instanceId = 0;
+
+    function fieldValue(field) {
+      return field.type === 'checkbox' ? (field.checked ? 'YES' : 'NO') : field.value;
+    }
+
+    function save(markDirty) {
+      input.value = JSON.stringify(Array.from(pages.children).map(function(section) {
+        const fields = {};
+        section.querySelectorAll('[data-service-pack-field]').forEach(function(field) {
+          fields[field.dataset.servicePackField] = fieldValue(field);
+        });
+        return {type:section.dataset.servicePackType, data:fields};
+      }));
+      Array.from(select.options).forEach(function(option) {
+        option.disabled = !!option.value && Array.from(pages.children).some(function(section) {
+          return section.dataset.servicePackType === option.value;
+        });
+      });
+      document.getElementById('fsdServicePackAdd').disabled = !select.value || select.selectedOptions[0].disabled;
+      if (markDirty === true && typeof markOfflineEditorDirtySafe === 'function') markOfflineEditorDirtySafe();
+    }
+
+    function add(type, data, focus) {
+      const template = document.getElementById('fsdServicePackTemplate_' + type);
+      const option = Array.from(select.options).find(function(item) { return item.value === type; });
+      if (!template || !option || Array.from(pages.children).some(function(section) {
+        return section.dataset.servicePackType === type;
+      })) return;
+      const suffix = '_servicePack_' + (++instanceId);
+      const section = document.createElement('section');
+      section.className = 'fsdAddedPage';
+      section.dataset.servicePackType = type;
+      const heading = document.createElement('h2');
+      heading.className = 'fsdAddedTitle';
+      heading.textContent = option.textContent;
+      section.append(heading, template.content.cloneNode(true));
+      section.querySelectorAll('input[id],select[id],textarea[id]').forEach(function(field) {
+        const key = field.id;
+        field.dataset.servicePackField = key;
+        field.id = key + suffix;
+        if (!Object.prototype.hasOwnProperty.call(data, key)) return;
+        if (field.type === 'checkbox') field.checked = data[key] === 'YES';
+        else field.value = data[key];
+      });
+      section.querySelectorAll('label[for]').forEach(function(label) { label.htmlFor += suffix; });
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'secondary smallbtn';
+      remove.textContent = 'Remove report';
+      remove.addEventListener('click', function() { section.remove(); save(true); });
+      section.appendChild(remove);
+      pages.appendChild(section);
+      if (focus) heading.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    window.fsdRestoreServicePack = function(raw) {
+      let reports;
+      try { reports = JSON.parse(raw || '[]'); } catch (error) { reports = []; }
+      pages.replaceChildren();
+      if (Array.isArray(reports)) reports.forEach(function(report) {
+        if (report && typeof report.type === 'string') add(report.type, report.data || {}, false);
+      });
+      select.value = '';
+      save();
+    };
+    pages.addEventListener('input', function() { save(true); });
+    pages.addEventListener('change', function() { save(true); });
+    select.addEventListener('change', save);
+    document.getElementById('fsdServicePackAdd').addEventListener('click', function() {
+      if (select.value) add(select.value, {}, true);
+      select.value = '';
+      save(true);
+    });
+    window.fsdRestoreServicePack(input.value);
+  })();
     }());
   </script>
       <div class="fixed-version-badge">FSD Certs · C97da · Draft Types</div>
